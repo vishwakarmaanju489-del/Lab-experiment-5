@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Course Enrollment Management System</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 25px; }
+select { padding: 5px; margin-right: 12px; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #444; padding: 7px; text-align: left; }
+th { background: #eee; }
+#output { margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<h2>Online Course Enrollment Management System</h2>
+
+<label>Department:</label>
+<select id="dept">
+<option value="CSE">CSE</option>
+<option value="IT">IT</option>
+</select>
+
+<label>Course:</label>
+<select id="course">
+<option value="JavaScript">JavaScript</option>
+<option value="React JS">React JS</option>
+<option value="Python">Python</option>
+</select>
+
+<div id="output"></div>
+
+<table>
+<thead>
+<tr>
+<th>Roll No</th>
+<th>Student Name</th>
+<th>Course</th>
+<th>Department</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+
+<script>
+const enrollments = [
+  { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+  { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+  { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+  { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+  { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+];
+
+const deptSelect = document.getElementById("dept");
+const courseSelect = document.getElementById("course");
+const outputDiv = document.getElementById("output");
+const recordsBody = document.getElementById("records");
+
+function updateDisplay() {
+  const selectedDept = deptSelect.value;
+  const selectedCourse = courseSelect.value;
+
+  const deptStudents = enrollments.filter(s => s.department === selectedDept);
+  const deptStudentNames = deptStudents.map(s => s.studentName);
+
+  const courseStudents = enrollments.filter(s => s.courseName === selectedCourse);
+  const courseStudentNames = courseStudents.map(s => s.studentName);
+
+  const enrolledCount = enrollments.reduce((count, s) => {
+    return (s.courseName === selectedCourse && s.status === "Enrolled") ? count + 1 : count;
+  }, 0);
+
+  outputDiv.innerHTML = `
+    <ul>
+      <li>Selected Department: ${selectedDept}</li>
+      <li>Students: ${deptStudentNames.join(", ") || "None"}</li>
+      <li>${selectedCourse} Students:${courseStudentNames.join(", ") || "None"}</li>
+      <li>Total Enrolled in ${selectedCourse}:${enrolledCount}</li>
